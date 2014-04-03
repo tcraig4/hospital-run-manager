@@ -1,4 +1,4 @@
-!function(e){if("object"==typeof exports)module.exports=e();else if("function"==typeof define&&define.amd)define(e);else{var f;"undefined"!=typeof window?f=window:"undefined"!=typeof global?f=global:"undefined"!=typeof self&&(f=self),f.PouchDB=e()}}(function(){var define,module,exports;return (function e(t,n,r){function s(o,u){if(!n[o]){if(!t[o]){var a=typeof require=="function"&&require;if(!u&&a)return a(o,!0);if(i)return i(o,!0);throw new Error("Cannot find module '"+o+"'")}var f=n[o]={exports:{}};t[o][0].call(f.exports,function(e){var n=t[o][1][e];return s(n?n:e)},f,f.exports,e,t,n,r)}return n[o].exports}var i=typeof require=="function"&&require;for(var o=0;o<r.length;o++)s(r[o]);return s})({1:[function(_dereq_,module,exports){
+!function(e){if("object"==typeof exports)module.exports=e();else if("function"==typeof define&&define.amd)define(e);else{var f;"undefined"!=typeof window?f=window:"undefined"!=typeof global?f=global:"undefined"!=typeof self&&(f=self),f.PouchDBVersion200=e()}}(function(){var define,module,exports;return (function e(t,n,r){function s(o,u){if(!n[o]){if(!t[o]){var a=typeof require=="function"&&require;if(!u&&a)return a(o,!0);if(i)return i(o,!0);throw new Error("Cannot find module '"+o+"'")}var f=n[o]={exports:{}};t[o][0].call(f.exports,function(e){var n=t[o][1][e];return s(n?n:e)},f,f.exports,e,t,n,r)}return n[o].exports}var i=typeof require=="function"&&require;for(var o=0;o<r.length;o++)s(r[o]);return s})({1:[function(_dereq_,module,exports){
 "use strict";
 
 var utils = _dereq_('./utils');
@@ -57,9 +57,9 @@ function computeHeight(revs) {
   });
   return height;
 }
-utils.inherits(AbstractPouchDB, EventEmitter);
-module.exports = AbstractPouchDB;
-function AbstractPouchDB() {
+utils.inherits(AbstractPouchDBVersion200, EventEmitter);
+module.exports = AbstractPouchDBVersion200;
+function AbstractPouchDBVersion200() {
   var self = this;
   EventEmitter.call(this);
   self.autoCompact = function (callback) {
@@ -135,7 +135,7 @@ function AbstractPouchDB() {
     changes.cancel();
   });
 }
-AbstractPouchDB.prototype.post = utils.toPromise(function (doc, opts, callback) {
+AbstractPouchDBVersion200.prototype.post = utils.toPromise(function (doc, opts, callback) {
   if (typeof opts === 'function') {
     callback = opts;
     opts = {};
@@ -147,7 +147,7 @@ AbstractPouchDB.prototype.post = utils.toPromise(function (doc, opts, callback) 
       this.autoCompact(yankError(callback)));
 });
 
-AbstractPouchDB.prototype.put = utils.toPromise(function () {
+AbstractPouchDBVersion200.prototype.put = utils.toPromise(function () {
   var args = Array.prototype.slice.call(arguments);
   var temp, temptype, doc, id, opts, callback;
   doc = args.shift();
@@ -182,7 +182,7 @@ AbstractPouchDB.prototype.put = utils.toPromise(function () {
       this.autoCompact(yankError(callback)));
 });
 
-AbstractPouchDB.prototype.putAttachment = utils.toPromise(function (docId, attachmentId, rev, blob, type, callback) {
+AbstractPouchDBVersion200.prototype.putAttachment = utils.toPromise(function (docId, attachmentId, rev, blob, type, callback) {
   if (!this.taskqueue.isReady) {
     this.taskqueue.addTask('putAttachment', arguments);
     return;
@@ -229,7 +229,7 @@ AbstractPouchDB.prototype.putAttachment = utils.toPromise(function (docId, attac
   });
 });
 
-AbstractPouchDB.prototype.removeAttachment = utils.toPromise(function (docId, attachmentId, rev, callback) {
+AbstractPouchDBVersion200.prototype.removeAttachment = utils.toPromise(function (docId, attachmentId, rev, callback) {
   var self = this;
   self.get(docId, function (err, obj) {
     if (err) {
@@ -251,7 +251,7 @@ AbstractPouchDB.prototype.removeAttachment = utils.toPromise(function (docId, at
   });
 });
 
-AbstractPouchDB.prototype.remove = utils.toPromise(function (doc, opts, callback) {
+AbstractPouchDBVersion200.prototype.remove = utils.toPromise(function (doc, opts, callback) {
   if (typeof opts === 'function') {
     callback = opts;
     opts = {};
@@ -266,7 +266,7 @@ AbstractPouchDB.prototype.remove = utils.toPromise(function (doc, opts, callback
   return this.bulkDocs({docs: [newDoc]}, opts, yankError(callback));
 });
 
-AbstractPouchDB.prototype.revsDiff = utils.toPromise(function (req, opts, callback) {
+AbstractPouchDBVersion200.prototype.revsDiff = utils.toPromise(function (req, opts, callback) {
   if (typeof opts === 'function') {
     callback = opts;
     opts = {};
@@ -327,7 +327,7 @@ AbstractPouchDB.prototype.revsDiff = utils.toPromise(function (req, opts, callba
 // compact one document and fire callback
 // by compacting we mean removing all revisions which
 // are further from the leaf in revision tree than max_height
-AbstractPouchDB.prototype.compactDocument = function (docId, max_height, callback) {
+AbstractPouchDBVersion200.prototype.compactDocument = function (docId, max_height, callback) {
   var self = this;
   this._getRevisionTree(docId, function (err, rev_tree) {
     if (err) {
@@ -355,7 +355,7 @@ AbstractPouchDB.prototype.compactDocument = function (docId, max_height, callbac
 
 // compact the whole database using single document
 // compaction
-AbstractPouchDB.prototype.compact = utils.toPromise(function (opts, callback) {
+AbstractPouchDBVersion200.prototype.compact = utils.toPromise(function (opts, callback) {
   if (typeof opts === 'function') {
     callback = opts;
     opts = {};
@@ -383,7 +383,7 @@ AbstractPouchDB.prototype.compact = utils.toPromise(function (opts, callback) {
 });
 
 /* Begin api wrappers. Specific functionality to storage belongs in the _[method] */
-AbstractPouchDB.prototype.get = utils.toPromise(function (id, opts, callback) {
+AbstractPouchDBVersion200.prototype.get = utils.toPromise(function (id, opts, callback) {
   if (!this.taskqueue.isReady) {
     this.taskqueue.addTask('get', arguments);
     return;
@@ -530,7 +530,7 @@ AbstractPouchDB.prototype.get = utils.toPromise(function (id, opts, callback) {
   });
 });
 
-AbstractPouchDB.prototype.getAttachment = utils.toPromise(function (docId, attachmentId, opts, callback) {
+AbstractPouchDBVersion200.prototype.getAttachment = utils.toPromise(function (docId, attachmentId, opts, callback) {
   if (!this.taskqueue.isReady) {
     this.taskqueue.addTask('getAttachment', arguments);
     return;
@@ -554,7 +554,7 @@ AbstractPouchDB.prototype.getAttachment = utils.toPromise(function (docId, attac
   });
 });
 
-AbstractPouchDB.prototype.allDocs = utils.toPromise(function (opts, callback) {
+AbstractPouchDBVersion200.prototype.allDocs = utils.toPromise(function (opts, callback) {
   if (!this.taskqueue.isReady) {
     this.taskqueue.addTask('allDocs', arguments);
     return;
@@ -605,7 +605,7 @@ function processChange(doc, metadata, opts) {
   }
   return change;
 }
-AbstractPouchDB.prototype.changes = function (opts) {
+AbstractPouchDBVersion200.prototype.changes = function (opts) {
   if (!this.taskqueue.isReady) {
     var task = this.taskqueue.addTask('changes', arguments);
     return {
@@ -719,7 +719,7 @@ AbstractPouchDB.prototype.changes = function (opts) {
   return this._changes(opts);
 };
 
-AbstractPouchDB.prototype.close = utils.toPromise(function (callback) {
+AbstractPouchDBVersion200.prototype.close = utils.toPromise(function (callback) {
   if (!this.taskqueue.isReady) {
     this.taskqueue.addTask('close', arguments);
     return;
@@ -727,7 +727,7 @@ AbstractPouchDB.prototype.close = utils.toPromise(function (callback) {
   return this._close(callback);
 });
 
-AbstractPouchDB.prototype.info = utils.toPromise(function (callback) {
+AbstractPouchDBVersion200.prototype.info = utils.toPromise(function (callback) {
   if (!this.taskqueue.isReady) {
     this.taskqueue.addTask('info', arguments);
     return;
@@ -745,7 +745,7 @@ AbstractPouchDB.prototype.info = utils.toPromise(function (callback) {
   });
 });
 
-AbstractPouchDB.prototype.id = utils.toPromise(function (callback) {
+AbstractPouchDBVersion200.prototype.id = utils.toPromise(function (callback) {
   if (!this.taskqueue.isReady) {
     this.taskqueue.addTask('id', arguments);
     return;
@@ -753,11 +753,11 @@ AbstractPouchDB.prototype.id = utils.toPromise(function (callback) {
   return this._id(callback);
 });
 
-AbstractPouchDB.prototype.type = function () {
+AbstractPouchDBVersion200.prototype.type = function () {
   return (typeof this._type === 'function') ? this._type() : this.adapter;
 };
 
-AbstractPouchDB.prototype.bulkDocs = utils.toPromise(function (req, opts, callback) {
+AbstractPouchDBVersion200.prototype.bulkDocs = utils.toPromise(function (req, opts, callback) {
   if (!this.taskqueue.isReady) {
     this.taskqueue.addTask('bulkDocs', arguments);
     return;
@@ -929,7 +929,7 @@ function genUrl(opts, path) {
 
   return '/' + path;
 }
-// Implements the PouchDB API for dealing with CouchDB instances over HTTP
+// Implements the PouchDBVersion200 API for dealing with CouchDB instances over HTTP
 function HttpPouch(opts, callback) {
   // Parse the URI given by opts.name into an easy-to-use object
   var host = getHost(opts.name, opts);
@@ -3820,11 +3820,11 @@ function defaultCallback(err) {
     console.error(err);
   }
 }
-utils.inherits(PouchDB, Adapter);
-function PouchDB(name, opts, callback) {
+utils.inherits(PouchDBVersion200, Adapter);
+function PouchDBVersion200(name, opts, callback) {
 
-  if (!(this instanceof PouchDB)) {
-    return new PouchDB(name, opts, callback);
+  if (!(this instanceof PouchDBVersion200)) {
+    return new PouchDBVersion200(name, opts, callback);
   }
   var self = this;
   if (typeof opts === 'function' || typeof opts === 'undefined') {
@@ -3842,7 +3842,7 @@ function PouchDB(name, opts, callback) {
   opts = opts || {};
   var oldCB = callback;
   self.auto_compaction = opts.auto_compaction;
-  self.prefix = PouchDB.prefix;
+  self.prefix = PouchDBVersion200.prefix;
   Adapter.call(self);
   self.taskqueue = new TaskQueue();
   var promise = new Promise(function (fulfill, reject) {
@@ -3866,19 +3866,19 @@ function PouchDB(name, opts, callback) {
           throw error;
         }
 
-        backend = PouchDB.parseAdapter(originalName);
+        backend = PouchDBVersion200.parseAdapter(originalName);
         
         opts.originalName = originalName;
         opts.name = backend.name;
         opts.adapter = opts.adapter || backend.adapter;
 
-        if (!PouchDB.adapters[opts.adapter]) {
+        if (!PouchDBVersion200.adapters[opts.adapter]) {
           error = new Error('Adapter is missing');
           error.code = 404;
           throw error;
         }
 
-        if (!PouchDB.adapters[opts.adapter].valid()) {
+        if (!PouchDBVersion200.adapters[opts.adapter].valid()) {
           error = new Error('Invalid Adapter');
           error.code = 404;
           throw error;
@@ -3896,14 +3896,14 @@ function PouchDB(name, opts, callback) {
       return reject(error); // constructor error, see above
     }
     self.adapter = opts.adapter;
-    // needs access to PouchDB;
-    self.replicate = PouchDB.replicate.bind(self, self);
+    // needs access to PouchDBVersion200;
+    self.replicate = PouchDBVersion200.replicate.bind(self, self);
     self.replicate.from = function (url, opts, callback) {
       if (typeof opts === 'function') {
         callback = opts;
         opts = {};
       }
-      return PouchDB.replicate(url, self, opts, callback);
+      return PouchDBVersion200.replicate(url, self, opts, callback);
     };
 
     self.replicate.to = function (dbName, opts, callback) {
@@ -3919,7 +3919,7 @@ function PouchDB(name, opts, callback) {
         callback = opts;
         opts = {};
       }
-      return PouchDB.sync(self, dbName, opts, callback);
+      return PouchDBVersion200.sync(self, dbName, opts, callback);
     };
     self.destroy = utils.toPromise(function (callback) {
       var self = this;
@@ -3931,10 +3931,10 @@ function PouchDB(name, opts, callback) {
         if (err) {
           return callback(err);
         }
-        PouchDB.destroy(id, callback);
+        PouchDBVersion200.destroy(id, callback);
       });
     });
-    PouchDB.adapters[opts.adapter].call(self, opts, function (err, db) {
+    PouchDBVersion200.adapters[opts.adapter].call(self, opts, function (err, db) {
       if (err) {
         if (callback) {
           self.taskqueue.fail(err);
@@ -3945,12 +3945,12 @@ function PouchDB(name, opts, callback) {
       function destructionListner(event) {
         if (event === 'destroyed') {
           self.emit('destroyed');
-          PouchDB.removeListener(opts.name, destructionListner);
+          PouchDBVersion200.removeListener(opts.name, destructionListner);
         }
       }
-      PouchDB.on(opts.name, destructionListner);
+      PouchDBVersion200.on(opts.name, destructionListner);
       self.emit('created', self);
-      PouchDB.emit('created', opts.originalName);
+      PouchDBVersion200.emit('created', opts.originalName);
       self.taskqueue.ready(self);
       callback(null, self);
       
@@ -3976,7 +3976,7 @@ function PouchDB(name, opts, callback) {
   }());
 }
 
-module.exports = PouchDB;
+module.exports = PouchDBVersion200;
 
 }).call(this,typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
 },{"./adapter":1,"./taskqueue":17,"./utils":18,"bluebird":24}],6:[function(_dereq_,module,exports){
@@ -4891,30 +4891,30 @@ module.exports = uuid;
 
 _dereq_('./deps/es5_shims');
 
-var PouchDB = _dereq_('./setup');
+var PouchDBVersion200 = _dereq_('./setup');
 
-module.exports = PouchDB;
+module.exports = PouchDBVersion200;
 
-PouchDB.ajax = _dereq_('./deps/ajax');
-PouchDB.extend = _dereq_('./deps/extend');
-PouchDB.utils = _dereq_('./utils');
-PouchDB.Errors = _dereq_('./deps/errors');
+PouchDBVersion200.ajax = _dereq_('./deps/ajax');
+PouchDBVersion200.extend = _dereq_('./deps/extend');
+PouchDBVersion200.utils = _dereq_('./utils');
+PouchDBVersion200.Errors = _dereq_('./deps/errors');
 var replicate = _dereq_('./replicate');
-PouchDB.replicate = replicate.replicate;
-PouchDB.sync = replicate.sync;
-PouchDB.version = _dereq_('./version');
+PouchDBVersion200.replicate = replicate.replicate;
+PouchDBVersion200.sync = replicate.sync;
+PouchDBVersion200.version = _dereq_('./version');
 var httpAdapter = _dereq_('./adapters/http');
-PouchDB.adapter('http', httpAdapter);
-PouchDB.adapter('https', httpAdapter);
+PouchDBVersion200.adapter('http', httpAdapter);
+PouchDBVersion200.adapter('https', httpAdapter);
 
-PouchDB.adapter('idb', _dereq_('./adapters/idb'));
-PouchDB.adapter('websql', _dereq_('./adapters/websql'));
-PouchDB.plugin(_dereq_('pouchdb-mapreduce'));
+PouchDBVersion200.adapter('idb', _dereq_('./adapters/idb'));
+PouchDBVersion200.adapter('websql', _dereq_('./adapters/websql'));
+PouchDBVersion200.plugin(_dereq_('pouchdb-mapreduce'));
 
 if (!process.browser) {
   var ldbAdapter = _dereq_('./adapters/leveldb');
-  PouchDB.adapter('ldb', ldbAdapter);
-  PouchDB.adapter('leveldb', ldbAdapter);
+  PouchDBVersion200.adapter('ldb', ldbAdapter);
+  PouchDBVersion200.adapter('leveldb', ldbAdapter);
 }
 
 }).call(this,_dereq_("/Users/daleharvey/src/pouchdb/node_modules/browserify/node_modules/insert-module-globals/node_modules/process/browser.js"))
@@ -5481,7 +5481,7 @@ function replicate(repId, src, target, opts, promise) {
     if (completeCalled) {
       // This should never happen
       // The complete callback has already been called
-      // How to raise an exception in PouchDB?
+      // How to raise an exception in PouchDBVersion200?
       return;
     }
 
@@ -5679,12 +5679,12 @@ exports.sync = sync;
 },{"./index":13,"./utils":18}],16:[function(_dereq_,module,exports){
 "use strict";
 
-var PouchDB = _dereq_("./constructor");
+var PouchDBVersion200 = _dereq_("./constructor");
 var utils = _dereq_('./utils');
 var EventEmitter = _dereq_('events').EventEmitter;
-PouchDB.adapters = {};
+PouchDBVersion200.adapters = {};
 
-PouchDB.prefix = '_pouch_';
+PouchDBVersion200.prefix = '_pouch_';
 
 var eventEmitter = new EventEmitter();
 
@@ -5700,17 +5700,17 @@ var eventEmitterMethods = [
 ];
 
 eventEmitterMethods.forEach(function (method) {
-  PouchDB[method] = eventEmitter[method].bind(eventEmitter);
+  PouchDBVersion200[method] = eventEmitter[method].bind(eventEmitter);
 });
-PouchDB.setMaxListeners(0);
-PouchDB.parseAdapter = function (name) {
+PouchDBVersion200.setMaxListeners(0);
+PouchDBVersion200.parseAdapter = function (name) {
   var match = name.match(/([a-z\-]*):\/\/(.*)/);
   var adapter;
   if (match) {
     // the http adapter expects the fully qualified name
     name = /http(s?)/.test(match[1]) ? match[1] + '://' + match[2] : match[2];
     adapter = match[1];
-    if (!PouchDB.adapters[adapter].valid()) {
+    if (!PouchDBVersion200.adapters[adapter].valid()) {
       throw 'Invalid adapter';
     }
     return {name: name, adapter: match[1]};
@@ -5718,12 +5718,12 @@ PouchDB.parseAdapter = function (name) {
 
   var preferredAdapters = ['idb', 'leveldb', 'websql'];
   for (var i = 0; i < preferredAdapters.length; ++i) {
-    if (preferredAdapters[i] in PouchDB.adapters) {
-      adapter = PouchDB.adapters[preferredAdapters[i]];
+    if (preferredAdapters[i] in PouchDBVersion200.adapters) {
+      adapter = PouchDBVersion200.adapters[preferredAdapters[i]];
       var use_prefix = 'use_prefix' in adapter ? adapter.use_prefix : true;
 
       return {
-        name: use_prefix ? PouchDB.prefix + name : name,
+        name: use_prefix ? PouchDBVersion200.prefix + name : name,
         adapter: preferredAdapters[i]
       };
     }
@@ -5732,7 +5732,7 @@ PouchDB.parseAdapter = function (name) {
   throw 'No valid adapter found';
 };
 
-PouchDB.destroy = utils.toPromise(function (name, opts, callback) {
+PouchDBVersion200.destroy = utils.toPromise(function (name, opts, callback) {
   if (typeof opts === 'function' || typeof opts === 'undefined') {
     callback = opts;
     opts = {};
@@ -5743,39 +5743,39 @@ PouchDB.destroy = utils.toPromise(function (name, opts, callback) {
     name = undefined;
   }
 
-  var backend = PouchDB.parseAdapter(opts.name || name);
+  var backend = PouchDBVersion200.parseAdapter(opts.name || name);
   var dbName = backend.name;
 
   // call destroy method of the particular adaptor
-  PouchDB.adapters[backend.adapter].destroy(dbName, opts, function (err, resp) {
+  PouchDBVersion200.adapters[backend.adapter].destroy(dbName, opts, function (err, resp) {
     if (err) {
       callback(err);
     } else {
-      PouchDB.emit('destroyed', dbName);
+      PouchDBVersion200.emit('destroyed', dbName);
       //so we don't have to sift through all dbnames
-      PouchDB.emit(dbName, 'destroyed');
+      PouchDBVersion200.emit(dbName, 'destroyed');
       callback(null, resp);
     }
   });
 });
-PouchDB.allDbs = utils.toPromise(function (callback) {
+PouchDBVersion200.allDbs = utils.toPromise(function (callback) {
   var err = new Error('allDbs method removed');
   err.stats = '400';
   callback(err);
 });
-PouchDB.adapter = function (id, obj) {
+PouchDBVersion200.adapter = function (id, obj) {
   if (obj.valid()) {
-    PouchDB.adapters[id] = obj;
+    PouchDBVersion200.adapters[id] = obj;
   }
 };
 
-PouchDB.plugin = function (obj) {
+PouchDBVersion200.plugin = function (obj) {
   Object.keys(obj).forEach(function (id) {
-    PouchDB.prototype[id] = obj[id];
+    PouchDBVersion200.prototype[id] = obj[id];
   });
 };
 
-module.exports = PouchDB;
+module.exports = PouchDBVersion200;
 
 },{"./constructor":5,"./utils":18,"events":21}],17:[function(_dereq_,module,exports){
 'use strict';
@@ -7498,7 +7498,7 @@ function collationIndex(x) {
 module.exports={
   "name": "pouchdb",
   "version": "2.0.0",
-  "description": "PouchDB is a pocket-sized database.",
+  "description": "PouchDBVersion200 is a pocket-sized database.",
   "release": "nightly",
   "main": "./lib/index.js",
   "homepage": "https://github.com/daleharvey/pouchdb",
@@ -7542,7 +7542,7 @@ module.exports={
   },
   "scripts": {
     "jshint": "jshint -c .jshintrc bin/ lib/ tests/*.js",
-    "build-js": "browserify lib/index.js -s PouchDB -o dist/pouchdb-nightly.js",
+    "build-js": "browserify lib/index.js -s PouchDBVersion200 -o dist/pouchdb-nightly.js",
     "uglify": "uglifyjs dist/pouchdb-nightly.js -mc > dist/pouchdb-nightly.min.js",
     "build": "mkdir -p dist && npm run build-js && npm run uglify",
     "test-node": "./bin/run-mocha.sh",
