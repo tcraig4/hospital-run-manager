@@ -13,7 +13,7 @@ export default Ember.ObjectController.extend({
         if (!Ember.isEmpty(expire) && expire === true) {
             return 'Expire';
         }
-        return 'Delete Batch';
+        return 'Delete Purchase';
     }.property('expire'),
     
     actions: {
@@ -25,9 +25,9 @@ export default Ember.ObjectController.extend({
         delete: function() {
             var expire = this.get('expire');
             if (!Ember.isEmpty(expire) && expire === true) {
-                this.send('expireBatch', this.get('model'));
+                this.send('expirePurchase', this.get('model'));
             } else{
-                this.send('deleteBatch', this.get('model'));
+                this.send('deletePurchase', this.get('model'));
             }
         }
     }

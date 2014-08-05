@@ -1,22 +1,22 @@
 import AbstractModel from "hospitalrun/models/abstract";
 /**
- * Model to represent a batch within an inventory item.
- * File/model name is inv-batch because using inventory-batch will cause batch 
+ * Model to represent a purchase within an inventory item.
+ * File/model name is inv-purchase because using inventory-purchase will cause purchase 
  * items to be shown as inventory items since the pouchdb adapter does a 
  * retrieve for keys starting with 'inventory' to fetch inventory items.
  */ 
-var InventoryBatchItem = AbstractModel.extend({
-    batchCost: DS.attr('number'), 
-    batchNo: DS.attr('string'),
+var InventoryPurchaseItem = AbstractModel.extend({
+    purchaseCost: DS.attr('number'), 
+    lotNumber: DS.attr('string'),
     dateAdded: DS.attr('date'),
     costPerUnit: function() {
-        var batchCost = this.get('batchCost'),
+        var purchaseCost = this.get('purchaseCost'),
             quantity = parseInt(this.get('originalQuantity'));
-        if (Ember.isEmpty(batchCost) || Ember.isEmpty(quantity)) {
+        if (Ember.isEmpty(purchaseCost) || Ember.isEmpty(quantity)) {
             return 0;
         }
-        return (batchCost/quantity).toFixed(2);
-    }.property('batchCost', 'originalQuantity'),
+        return (purchaseCost/quantity).toFixed(2);
+    }.property('purchaseCost', 'originalQuantity'),
     originalQuantity: DS.attr('number'),
     currentQuantity: DS.attr('number'),
     expirationDate: DS.attr('date'),
@@ -29,7 +29,7 @@ var InventoryBatchItem = AbstractModel.extend({
     distributionUnit: DS.attr('string'),
     quantityGroups: DS.attr(),
     validations: {
-        batchCost: {
+        purchaseCost: {
             numericality: true
         },
         originalQuantity: {
@@ -38,4 +38,4 @@ var InventoryBatchItem = AbstractModel.extend({
     }
 });
 
-export default InventoryBatchItem;
+export default InventoryPurchaseItem;

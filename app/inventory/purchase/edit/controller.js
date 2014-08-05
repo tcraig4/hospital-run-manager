@@ -26,16 +26,16 @@ export default AbstractEditController.extend({
         id: 'warehouse_list' //Id of the lookup list to update
      }],
     
-    newBatch: false,
+    newPurchase: false,
     
     updateQuantity: false,
 
     title: function() {
         var isNew = this.get('isNew');
         if (isNew) {
-            return 'Add Batch';
+            return 'Add Purchase';
         }
-        return 'Edit Batch';
+        return 'Edit Purchase';
 	}.property('isNew'),
     
     beforeUpdate: function() {
@@ -48,17 +48,17 @@ export default AbstractEditController.extend({
             }
         }
         if (isNew) {
-            this.set('newBatch', true);
+            this.set('newPurchase', true);
             this.set('dateAdded', new Date());            
         }
-        Ember.RSVP.Promise.resolve();
+        return Ember.RSVP.Promise.resolve();
     },
     
     afterUpdate: function(record) {
-        if (this.get('newBatch')) {            
-            this.send('addBatch', record);
+        if (this.get('newPurchase')) {            
+            this.send('addPurchase', record);
         } else {
-            this.send('updateBatch', record, true);
+            this.send('updatePurchase', record, true);
         }
     }
 });
