@@ -1,6 +1,6 @@
 export default Ember.ObjectController.extend({
     /**
-     * Batch can only be deleted if no items have been consumed from the batch.
+     * Purchase can only be deleted if no items have been consumed from the purchase.
      */
     canDelete: function() {
         var currentQuantity = this.get('currentQuantity'),
