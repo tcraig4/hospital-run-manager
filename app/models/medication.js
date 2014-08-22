@@ -12,6 +12,7 @@ export default AbstractModel.extend({
     quantity: DS.attr('number'),
     refills: DS.attr('number'),
     status: DS.attr('string'),
+    visit: DS.belongsTo('visit'),
     
     prescription: function() {
         var dose = this.get('dose'),
