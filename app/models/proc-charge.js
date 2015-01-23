@@ -1,12 +1,13 @@
 import AbstractModel from 'hospitalrun/models/abstract';
-
+/**
+ * Procedure charges
+ */
 export default AbstractModel.extend({
-    inventoryItem: DS.belongsTo('inventory'),
-    name: DS.attr('string'),
+    pricingItem: DS.belongsTo('pricing'),    
     quantity: DS.attr('number'),
     
     validations: {
-        name: {
+        itemName: {
             presence: true
         },    
         
