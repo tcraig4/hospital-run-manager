@@ -17,7 +17,7 @@ export default AbstractModel.extend({
   // Attributes
   additionalNotes: DS.attr('string'),
   admissionInstructions: DS.attr('string'),
-  caseComplexity: DS.attr('string'),
+  caseComplexity: DS.attr('number'),
   customForms: DS.attr('custom-forms'),
   operationDescription: DS.attr('string'),
   procedures: DS.attr('operative-procedures', { defaultValue: defaultProcedures }),
@@ -26,6 +26,7 @@ export default AbstractModel.extend({
   surgeryDate: DS.attr('date'),
 
   // Associations
+  diagnoses: DS.hasMany('diagnosis'),
   patient: DS.belongsTo('patient', { async: false }),
 
   isPlanned: computed('status', {
@@ -36,6 +37,13 @@ export default AbstractModel.extend({
   }),
 
   validations: {
+    caseComplexity: {
+      numericality: {
+        allowBlank: true,
+        onlyInteger: true
+      }
+    },
+
     procedureDescription: {
       presence: {
         if(object) {
