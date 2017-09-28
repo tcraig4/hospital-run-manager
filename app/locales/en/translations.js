@@ -913,7 +913,8 @@ export default {
     'es-co': 'Spanish (Colombian)',
     'pt-br': 'Portuguese (Brazilian)',
     tr: 'Turkish',
-    ur: 'Urdu'
+    ur: 'Urdu',
+    hndi: 'Hindi'
   },
   loading: {
     messages: {
